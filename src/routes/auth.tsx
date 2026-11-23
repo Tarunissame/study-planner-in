@@ -9,6 +9,9 @@ import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 
 const searchSchema = z.object({ mode: z.enum(["login", "signup"]).catch("login") });
+const AUTH_CONFIGURED = Boolean(
+  import.meta.env["VITE_SUPABASE_URL"] && import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"],
+);
 
 export const Route = createFileRoute("/auth")({
   validateSearch: searchSchema,
@@ -39,13 +42,18 @@ function AuthPage() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
+    if (!AUTH_CONFIGURED) return;
+    void supabase.auth.getSession().then(({ data }) => {
       if (data.session) navigate({ to: "/dashboard", replace: true });
-    });
+    }).catch(() => undefined);
   }, [navigate]);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (!AUTH_CONFIGURED) {
+      toast.error("StudyTracker can't connect right now. Refresh the page and try again.");
+      return;
+    }
     const parsed = credentials.safeParse({ email, password });
     if (!parsed.success) {
       toast.error(parsed.error.issues[0]?.message ?? "Check your details");
@@ -97,6 +105,11 @@ function AuthPage() {
           <p className="mt-1 text-sm text-muted-foreground">
             {isSignup ? "Free forever to start. No credit card." : "Pick up right where you left off."}
           </p>
+          {!AUTH_CONFIGURED && (
+            <p role="alert" className="mt-4 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive">
+              StudyTracker can&apos;t connect right now. Refresh this page; if it continues, contact the app owner.
+            </p>
+          )}
           <form onSubmit={submit} className="mt-6 space-y-4">
             {isSignup && (
               <div className="space-y-1.5">
@@ -126,7 +139,7 @@ function AuthPage() {
                 required
               />
             </div>
-            <Button type="submit" className="w-full" disabled={loading}>
+            <Button type="submit" className="w-full" disabled={loading || !AUTH_CONFIGURED}>
               {loading ? <Loader2 className="size-4 animate-spin" /> : isSignup ? "Create account" : "Log in"}
             </Button>
           </form>

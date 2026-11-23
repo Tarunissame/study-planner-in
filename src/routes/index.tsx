@@ -330,13 +330,14 @@ function SignupCTA() {
     e.preventDefault();
     if (!name.trim() || !email.trim()) return;
     setState("loading");
-    const { error } = await supabase.from("waitlist_signups").insert({ name: name.trim(), email: email.trim() });
-    if (error) {
-      setError(error.message);
+    try {
+      const { error } = await supabase.from("waitlist_signups").insert({ name: name.trim(), email: email.trim() });
+      if (error) throw error;
+      setState("done");
+    } catch {
+      setError("Couldn’t save your details right now. Please try again later.");
       setState("error");
-      return;
     }
-    setState("done");
   }
 
   return (
