@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.17"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -25,6 +25,7 @@ export type Database = {
           title: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -58,6 +59,7 @@ export type Database = {
           subject_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           archived?: boolean
           created_at?: string
@@ -97,6 +99,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content?: string
           created_at?: string
@@ -131,6 +134,7 @@ export type Database = {
           topic_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           block_index?: number
           completed_quantity?: number
@@ -187,6 +191,7 @@ export type Database = {
           name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           exam_date: string
@@ -213,6 +218,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           date: string
@@ -247,6 +253,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           archived?: boolean
           created_at?: string
@@ -282,6 +289,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           board?: string | null
           class?: string | null
@@ -325,6 +333,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           block_count?: number
           created_at?: string
@@ -362,6 +371,7 @@ export type Database = {
           topic_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string
@@ -405,6 +415,7 @@ export type Database = {
           topic_name: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           chapter_id?: string | null
           created_at?: string
@@ -466,6 +477,7 @@ export type Database = {
           topic_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           chapter_id?: string | null
           created_at?: string
@@ -524,6 +536,7 @@ export type Database = {
           position: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           archived?: boolean
           color?: string | null
@@ -554,6 +567,7 @@ export type Database = {
           total_marks: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           marks_obtained?: number
@@ -597,6 +611,7 @@ export type Database = {
           test_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           chapter_id?: string | null
           id?: string
@@ -636,6 +651,7 @@ export type Database = {
           topic_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           name: string
@@ -686,6 +702,7 @@ export type Database = {
           user_id: string
           went_well: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           date: string
@@ -737,6 +754,7 @@ export type Database = {
           subject_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           archived?: boolean
           chapter_id?: string | null
@@ -788,6 +806,7 @@ export type Database = {
           tracker_column_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           chapter_id?: string | null
           created_at?: string
@@ -847,6 +866,7 @@ export type Database = {
           unit: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -877,6 +897,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           chapter_id: string
           created_at?: string
@@ -921,6 +942,7 @@ export type Database = {
           starred: boolean
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -946,6 +968,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
